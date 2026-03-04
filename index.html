@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forex Trading — လမ်းညွှန်ချက် ၂၀၂၆</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #050810;
+  --bg2:     #080d1a;
+  --bg3:     #0c1220;
+  --bg4:     #101828;
+  --green:   #00ff88;
+  --green2:  #00cc6a;
+  --green3:  rgba(0,255,136,0.08);
+  --red:     #ff3d5a;
+  --red2:    #cc1f38;
+  --red3:    rgba(255,61,90,0.08);
+  --gold:    #f5c842;
+  --gold2:   #d4a520;
+  --gold3:   rgba(245,200,66,0.08);
+  --blue:    #4d9fff;
+  --blue2:   rgba(77,159,255,0.1);
+  --white:   #e8edf5;
+  --grey:    #8899bb;
+  --grey2:   #4a5878;
+  --grey3:   rgba(136,153,187,0.12);
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(0,255,136,0.2);
+  --grad:    linear-gradient(135deg,#00ff88,#4d9fff);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--grey);
+  font-family:'Outfit',sans-serif;
+  font-weight:300;font-size:16px;line-height:1.85;
+  overflow-x:hidden;
+}
+
+/* ── Burmese font fallback ── */
+.my {font-family:'Pyidaungsu','Myanmar Text','Padauk','Noto Sans Myanmar','Outfit',sans-serif;}
+
+/* ── GRID OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(0,255,136,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,255,136,0.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* ── NOISE ── */
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ═══════════ HEADER ═══════════ */
+header{
+  position:relative;z-index:2;
+  min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 30%,rgba(0,255,136,0.07) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 30% at 85% 70%,rgba(77,159,255,0.06) 0%,transparent 55%),var(--bg);
+}
+
+/* ticker tape top */
+.ticker-tape{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  background:var(--bg3);border-bottom:1px solid var(--border);
+  overflow:hidden;padding:8px 0;
+}
+.ticker-inner{
+  display:flex;gap:0;white-space:nowrap;
+  animation:tickerMove 30s linear infinite;
+}
+.tick{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0 28px;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  border-right:1px solid var(--border);
+}
+.tick-pair{color:var(--white);font-weight:700;}
+.tick-val{color:var(--green);}
+.tick-val.down{color:var(--red);}
+.tick-chg{font-size:9px;}
+@keyframes tickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.h-inner{
+  position:relative;z-index:2;
+  padding:100px 60px 80px;
+  display:grid;grid-template-columns:1.2fr 0.8fr;gap:60px;align-items:end;
+}
+
+.h-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2);
+  padding:5px 14px;border-radius:2px;margin-bottom:24px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;
+  color:var(--green);text-transform:uppercase;
+}
+.h-badge .bl{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+h1{
+  font-family:'Outfit',sans-serif;font-weight:900;
+  font-size:clamp(3.2rem,7vw,7rem);line-height:.88;
+  letter-spacing:-2px;color:var(--white);margin-bottom:16px;
+}
+h1 .g{
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+h1 .sm{
+  font-size:0.42em;letter-spacing:0;color:var(--grey2);display:block;margin-bottom:4px;font-weight:400;
+  -webkit-text-fill-color:var(--grey2);
+}
+
+.h-sub{
+  font-size:1rem;color:var(--grey);max-width:560px;line-height:1.88;margin-top:20px;
+  font-family:'Outfit',sans-serif;font-weight:300;
+}
+.h-sub .en{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.9em;}
+
+/* stat panel */
+.h-panel{
+  background:var(--bg3);border:1px solid var(--border);
+  padding:24px;display:flex;flex-direction:column;gap:12px;
+}
+.h-panel-title{
+  font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--grey2);margin-bottom:4px;
+  border-bottom:1px solid var(--border);padding-bottom:10px;
+}
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.stat-row:last-child{border-bottom:none;}
+.sr-l{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--grey2);letter-spacing:1px;}
+.sr-v{font-family:'JetBrains Mono',monospace;font-size:.85rem;font-weight:700;color:var(--green);}
+.sr-v.g{color:var(--gold);}
+.sr-v.b{color:var(--blue);}
+.sr-v.w{color:var(--white);}
+
+/* ── SCROLL HINT ── */
+.scroll-hint{
+  position:absolute;bottom:28px;left:60px;
+  display:flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;
+  color:var(--grey2);text-transform:uppercase;
+}
+.scroll-hint::after{
+  content:'';width:40px;height:1px;
+  background:linear-gradient(to right,var(--green),transparent);
+  animation:pulseW 2s ease-in-out infinite;
+}
+@keyframes pulseW{0%,100%{width:40px}50%{width:70px}}
+
+/* ═══════════ NAV ═══════════ */
+.snav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,8,16,0.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;justify-content:center;padding:0 16px;overflow-x:auto;
+}
+.snav-inner{display:flex;max-width:1200px;width:100%;}
+.sn{
+  background:none;border:none;border-bottom:2px solid transparent;
+  color:var(--grey2);font-family:'JetBrains Mono',monospace;
+  font-size:9px;letter-spacing:1px;text-transform:uppercase;font-weight:500;
+  padding:13px 12px;cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.sn:hover,.sn.active{color:var(--green);border-bottom-color:var(--green);}
+
+/* ═══════════ MAIN ═══════════ */
+main{max-width:1200px;margin:0 auto;padding:80px 48px 120px;position:relative;z-index:1;}
+section{margin-bottom:100px;}
+
+.lbl{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;
+  color:var(--green);text-transform:uppercase;margin-bottom:8px;
+}
+.lbl::before{content:'>';color:var(--green);font-weight:700;}
+
+.stitle{
+  font-family:'Outfit',sans-serif;font-weight:800;
+  font-size:clamp(2.2rem,4vw,3.6rem);line-height:.92;
+  letter-spacing:-1px;color:var(--white);margin-bottom:10px;
+}
+.stitle .g{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.ssub{font-size:.95rem;color:var(--grey);margin-bottom:40px;max-width:720px;line-height:1.88;}
+.ssub .en{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.9em;font-weight:500;}
+
+/* divider */
+.div{display:flex;align-items:center;gap:14px;margin-bottom:32px;}
+.div::before,.div::after{content:'';flex:1;height:1px;background:var(--border);}
+.div span{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:4px;color:var(--grey2);text-transform:uppercase;}
+
+/* ── TERMINAL BOX ── */
+.terminal{
+  background:var(--bg3);border:1px solid var(--border);
+  border-top:2px solid var(--green);border-radius:2px;
+  padding:28px 30px;margin-bottom:24px;position:relative;overflow:hidden;
+}
+.terminal::before{
+  content:'// ';font-family:'JetBrains Mono',monospace;font-size:8rem;font-weight:700;
+  color:rgba(0,255,136,0.03);position:absolute;right:10px;bottom:-20px;line-height:1;
+  pointer-events:none;
+}
+.terminal h3{
+  font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--green);margin-bottom:14px;
+}
+.terminal p,.terminal li{font-size:.9rem;color:var(--grey);line-height:1.9;max-width:860px;}
+.terminal .hl{color:var(--white);font-weight:500;}
+.terminal .hlg{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.88em;}
+.terminal .hlr{color:var(--red);}
+.terminal .hly{color:var(--gold);}
+.terminal ul{list-style:none;margin-top:10px;}
+.terminal ul li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.terminal ul li:last-child{border-bottom:none;}
+.terminal ul li::before{content:'→ ';color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.8em;}
+
+/* ── WARNING BOX ── */
+.warn{
+  background:rgba(255,61,90,0.05);border:1px solid rgba(255,61,90,0.2);
+  border-left:3px solid var(--red);padding:20px 24px;margin-bottom:20px;
+}
+.warn h3{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--red);margin-bottom:10px;text-transform:uppercase;}
+.warn p{font-size:.88rem;color:var(--grey);line-height:1.88;}
+.warn .hl{color:var(--white);font-weight:500;}
+
+/* ── GRID CARDS ── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px;}
+.card{
+  background:var(--bg3);padding:24px 22px;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.card:hover{background:var(--bg4);border-color:rgba(0,255,136,0.2);transform:translateY(-2px);}
+.card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);opacity:0;transition:opacity .2s;}
+.card:hover::after{opacity:1;}
+.card-ic{font-size:2rem;margin-bottom:12px;display:block;}
+.card strong{display:block;font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:4px;}
+.card .en-tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--green);margin-bottom:8px;display:block;letter-spacing:1px;}
+.card p{font-size:.8rem;color:var(--grey2);line-height:1.65;}
+.card .earn{display:block;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gold);}
+
+/* ── PHASE ACCORDION ── */
+.phase-list{display:flex;flex-direction:column;gap:6px;}
+.phase{background:var(--bg3);border:1px solid var(--border);overflow:hidden;transition:border-color .2s;}
+.phase:hover{border-color:rgba(0,255,136,0.15);}
+.phase.open{border-color:var(--green);box-shadow:0 0 0 1px rgba(0,255,136,0.05),0 4px 24px rgba(0,255,136,0.04);}
+.ph-hd{display:flex;align-items:center;gap:14px;padding:16px 22px;cursor:pointer;user-select:none;}
+.ph-num{
+  font-family:'JetBrains Mono',monospace;font-weight:700;
+  font-size:1.4rem;color:var(--green);letter-spacing:-1px;flex-shrink:0;width:46px;
+}
+.ph-lbl{flex:1;}
+.ph-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--grey2);margin-bottom:2px;}
+.ph-hd h3{font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;color:var(--white);letter-spacing:-.2px;}
+.ph-arr{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--bg4);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;color:var(--grey2);cursor:pointer;flex-shrink:0;transition:all .2s;
+}
+.phase.open .ph-arr{background:var(--green);border-color:var(--green);color:var(--bg);}
+.ph-body{display:none;background:var(--bg2);border-top:1px solid var(--border);padding:0 22px 24px;}
+.ph-body.open{display:block;animation:fadeIn .2s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+.ph-note{
+  border-left:3px solid var(--green);background:var(--green3);
+  padding:12px 16px;margin:16px 0;font-size:.87rem;color:var(--grey);font-style:italic;
+}
+.ph-note strong{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:2px;color:var(--green);display:block;margin-bottom:3px;text-transform:uppercase;}
+
+/* step list */
+.sl{list-style:none;}
+.sl li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.sl li:last-child{border-bottom:none;}
+.sl-i{font-size:1rem;flex-shrink:0;width:22px;text-align:center;margin-top:2px;}
+.sl-c strong{display:block;font-weight:600;font-size:.9rem;color:var(--white);margin-bottom:3px;}
+.sl-c strong .en{font-family:'JetBrains Mono',monospace;color:var(--green);font-size:.85em;font-weight:700;}
+.sl-c span{color:var(--grey);font-size:.84rem;line-height:1.78;}
+.sl-c .tip{display:block;margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--gold);}
+.sl-c .code{display:block;margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--blue);background:rgba(77,159,255,0.07);padding:4px 10px;border-left:2px solid rgba(77,159,255,0.3);}
+.subh{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:var(--green);margin:18px 0 10px;border-bottom:1px solid rgba(0,255,136,0.12);padding-bottom:6px;}
+
+/* ── CANDLESTICK VISUAL ── */
+.candle-demo{
+  display:flex;align-items:flex-end;gap:5px;
+  background:var(--bg4);border:1px solid var(--border);
+  padding:20px;height:140px;margin-bottom:14px;
+}
+.candle{display:flex;flex-direction:column;align-items:center;gap:2px;flex:1;}
+.c-body{width:14px;border-radius:1px;position:relative;}
+.c-body.bull{background:var(--green);}
+.c-body.bear{background:var(--red);}
+.c-wick{width:1.5px;background:var(--grey2);}
+.c-label{font-family:'JetBrains Mono',monospace;font-size:7px;color:var(--grey2);margin-top:4px;letter-spacing:.5px;}
+
+/* ── PAIR TABLE ── */
+.pair-tbl{width:100%;border-collapse:collapse;font-size:.85rem;}
+.pair-tbl th{background:rgba(0,255,136,0.06);border:1px solid var(--border);padding:10px 14px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--green);}
+.pair-tbl td{border:1px solid var(--border);padding:10px 14px;color:var(--grey);background:var(--bg3);vertical-align:top;}
+.pair-tbl tr:hover td{background:var(--bg4);}
+.pair-tbl td:first-child{font-family:'JetBrains Mono',monospace;color:var(--white);font-weight:700;font-size:.88rem;}
+.pair-tbl td .up{color:var(--green);}
+.pair-tbl td .dn{color:var(--red);}
+
+/* ── RISK METER ── */
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.risk-card{background:var(--bg3);border:1px solid var(--border);padding:16px 18px;}
+.rc-lbl{font-size:.78rem;font-weight:500;color:var(--white);margin-bottom:8px;font-family:'Outfit',sans-serif;}
+.rc-bar{background:rgba(255,255,255,0.06);height:4px;border-radius:2px;overflow:hidden;margin-bottom:5px;}
+.rc-fill{height:100%;border-radius:2px;}
+.rc-note{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--grey2);}
+
+/* ── STRATEGY CARDS ── */
+.strat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.strat{
+  background:var(--bg3);border:1px solid var(--border);
+  padding:22px;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s;
+}
+.strat:hover{border-color:rgba(0,255,136,0.2);transform:translateY(-3px);}
+.strat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);}
+.strat:nth-child(2)::before{background:linear-gradient(90deg,var(--gold),var(--red));}
+.strat:nth-child(3)::before{background:linear-gradient(90deg,var(--blue),var(--green));}
+.strat:nth-child(4)::before{background:linear-gradient(90deg,var(--red),var(--blue));}
+.st-en{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:2px;color:var(--green);margin-bottom:8px;display:block;}
+.strat strong{display:block;font-weight:700;font-size:.95rem;color:var(--white);margin-bottom:8px;}
+.strat p{font-size:.81rem;color:var(--grey2);line-height:1.65;}
+.strat .st-tf{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--gold);}
+.strat .st-risk{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--grey2);margin-top:3px;}
+
+/* ── DO/DON'T ── */
+.dd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.dd-col{background:var(--bg3);border:1px solid var(--border);overflow:hidden;}
+.dd-hd{padding:12px 20px;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.dd-hd.g{background:var(--green3);color:var(--green);}
+.dd-hd.r{background:var(--red3);color:var(--red);}
+.dd-col ul{list-style:none;padding:12px 20px;}
+.dd-col ul li{display:flex;gap:9px;font-size:.83rem;color:var(--grey);padding:7px 0;border-bottom:1px solid rgba(255,255,255,.03);line-height:1.5;}
+.dd-col ul li:last-child{border-bottom:none;}
+.do-l li::before{content:'✓';color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.7rem;flex-shrink:0;margin-top:3px;}
+.dont-l li::before{content:'✗';color:var(--red);font-family:'JetBrains Mono',monospace;font-size:.7rem;flex-shrink:0;margin-top:1px;}
+
+/* ── TIMELINE ── */
+.tl{position:relative;padding-left:52px;}
+.tl::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--green),rgba(0,255,136,0.03));}
+.tl-item{position:relative;padding-bottom:44px;}
+.tl-dot{position:absolute;left:-44px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--green);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--green),0 0 14px rgba(0,255,136,.4);}
+.tl-item:nth-child(2) .tl-dot{background:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 14px rgba(245,200,66,.4);}
+.tl-item:nth-child(3) .tl-dot{background:var(--blue);box-shadow:0 0 0 2px var(--blue),0 0 14px rgba(77,159,255,.4);}
+.tl-item:nth-child(4) .tl-dot{background:var(--red);box-shadow:0 0 0 2px var(--red),0 0 14px rgba(255,61,90,.4);}
+.tl-item:nth-child(5) .tl-dot{background:var(--white);box-shadow:0 0 0 2px var(--white),0 0 14px rgba(232,237,245,.25);}
+.tl-item:nth-child(6) .tl-dot{background:var(--green);border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(245,200,66,.5);}
+.tl-when{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--grey2);margin-bottom:4px;}
+.tl-item > strong{display:block;font-weight:700;font-size:1rem;color:var(--white);margin-bottom:6px;}
+.tl-item p{font-size:.88rem;color:var(--grey);line-height:1.85;max-width:700px;}
+.tl-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.chip{background:var(--bg4);border:1px solid var(--border);color:var(--green);font-family:'JetBrains Mono',monospace;font-size:8px;padding:3px 10px;letter-spacing:1px;}
+
+/* ── WEEK SCHEDULE ── */
+.week-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.day{background:var(--bg3);border:1px solid var(--border);overflow:hidden;}
+.day-nm{background:rgba(0,255,136,0.06);border-bottom:1px solid var(--border);padding:6px 4px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:2px;color:var(--green);text-transform:uppercase;}
+.day-ct{padding:10px 6px;min-height:90px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;}
+.day-ic{font-size:1.3rem;}
+.day-lb{font-size:8px;color:var(--grey2);line-height:1.4;font-family:'JetBrains Mono',monospace;}
+
+/* ── GLOSSARY ── */
+.glos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px;}
+.glos{background:var(--bg3);border:1px solid var(--border);padding:14px 18px;display:flex;gap:14px;align-items:flex-start;}
+.glos-en{font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:700;color:var(--green);min-width:100px;padding-top:2px;letter-spacing:.5px;}
+.glos-my{font-size:.82rem;color:var(--grey);line-height:1.6;}
+
+/* ── ACCOUNT TYPES ── */
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;}
+.acc{background:var(--bg3);border:1px solid var(--border);padding:22px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;}
+.acc:hover{border-color:rgba(0,255,136,0.2);transform:translateY(-3px);}
+.acc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.acc:nth-child(1)::before{background:var(--green);}
+.acc:nth-child(2)::before{background:var(--gold);}
+.acc:nth-child(3)::before{background:var(--blue);}
+.acc:nth-child(4)::before{background:var(--red);}
+.acc-en{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:2px;color:var(--green);margin-bottom:6px;display:block;}
+.acc strong{display:block;font-weight:700;font-size:.9rem;color:var(--white);margin-bottom:6px;}
+.acc p{font-size:.78rem;color:var(--grey2);line-height:1.6;}
+.acc .amt{margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--gold);}
+
+/* ── FOOTER ── */
+footer{background:var(--bg3);border-top:1px solid var(--border);padding:60px 48px;position:relative;overflow:hidden;z-index:1;}
+footer::before{
+  content:'FOREX';position:absolute;right:-20px;bottom:-30px;
+  font-family:'Outfit',sans-serif;font-weight:900;font-size:14rem;letter-spacing:-10px;
+  color:rgba(0,255,136,0.03);line-height:1;pointer-events:none;
+}
+.f-inner{max-width:1200px;margin:0 auto;}
+.f-rule{width:50px;height:2px;background:linear-gradient(to right,var(--green),transparent);margin-bottom:24px;}
+footer p{font-size:1rem;color:var(--grey);max-width:680px;line-height:1.88;}
+footer em{color:var(--green);font-style:normal;font-family:'JetBrains Mono',monospace;}
+.f-warn{margin-top:24px;padding:14px 18px;background:var(--red3);border:1px solid rgba(255,61,90,0.2);border-left:3px solid var(--red);font-size:.82rem;color:var(--grey);line-height:1.7;max-width:680px;}
+.f-warn strong{color:var(--red);}
+.f-bottom{margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey2);letter-spacing:2px;}
+
+@media(max-width:900px){
+  .h-inner{grid-template-columns:1fr;padding:80px 24px 60px;}
+  main{padding:60px 20px 100px;}
+  .dd-wrap{grid-template-columns:1fr;}
+  .week-g{grid-template-columns:repeat(4,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ TICKER TAPE ═══ -->
+<header>
+  <div class="ticker-tape">
+    <div class="ticker-inner">
+      <div class="tick"><span class="tick-pair">EUR/USD</span><span class="tick-val">1.0845</span><span class="tick-chg" style="color:var(--green)">+0.12%</span></div>
+      <div class="tick"><span class="tick-pair">GBP/USD</span><span class="tick-val">1.2634</span><span class="tick-chg" style="color:var(--green)">+0.08%</span></div>
+      <div class="tick"><span class="tick-pair">USD/JPY</span><span class="tick-val">149.82</span><span class="tick-chg" style="color:var(--red)">-0.23%</span></div>
+      <div class="tick"><span class="tick-pair">USD/CHF</span><span class="tick-val">0.8912</span><span class="tick-chg" style="color:var(--red)">-0.05%</span></div>
+      <div class="tick"><span class="tick-pair">AUD/USD</span><span class="tick-val">0.6521</span><span class="tick-chg" style="color:var(--green)">+0.31%</span></div>
+      <div class="tick"><span class="tick-pair">USD/CAD</span><span class="tick-val">1.3645</span><span class="tick-chg" style="color:var(--red)">-0.07%</span></div>
+      <div class="tick"><span class="tick-pair">NZD/USD</span><span class="tick-val">0.5978</span><span class="tick-chg" style="color:var(--green)">+0.15%</span></div>
+      <div class="tick"><span class="tick-pair">XAU/USD</span><span class="tick-val">2345.60</span><span class="tick-chg" style="color:var(--green)">+0.42%</span></div>
+      <!-- duplicate for loop -->
+      <div class="tick"><span class="tick-pair">EUR/USD</span><span class="tick-val">1.0845</span><span class="tick-chg" style="color:var(--green)">+0.12%</span></div>
+      <div class="tick"><span class="tick-pair">GBP/USD</span><span class="tick-val">1.2634</span><span class="tick-chg" style="color:var(--green)">+0.08%</span></div>
+      <div class="tick"><span class="tick-pair">USD/JPY</span><span class="tick-val">149.82</span><span class="tick-chg" style="color:var(--red)">-0.23%</span></div>
+      <div class="tick"><span class="tick-pair">USD/CHF</span><span class="tick-val">0.8912</span><span class="tick-chg" style="color:var(--red)">-0.05%</span></div>
+      <div class="tick"><span class="tick-pair">AUD/USD</span><span class="tick-val">0.6521</span><span class="tick-chg" style="color:var(--green)">+0.31%</span></div>
+      <div class="tick"><span class="tick-pair">USD/CAD</span><span class="tick-val">1.3645</span><span class="tick-chg" style="color:var(--red)">-0.07%</span></div>
+      <div class="tick"><span class="tick-pair">XAU/USD</span><span class="tick-val">2345.60</span><span class="tick-chg" style="color:var(--green)">+0.42%</span></div>
+    </div>
+  </div>
+
+  <div class="h-inner">
+    <div>
+      <div class="h-badge"><div class="bl"></div>Live Guide 2026 · Burmese Edition</div>
+      <h1>
+        <span class="sm">ကျွမ်းကျင်သူ Trader ဖြစ်ဖို့</span>
+        FOREX
+        <span class="g">TRADING</span>
+      </h1>
+      <p class="h-sub my">
+        လုံးဝ စတင်သူများအတွက် <span class="en">Forex Trading</span> လမ်းညွှန်ချက် ပြည့်စုံသော — <span class="en">Platform</span> ရွေးချယ်ခြင်း၊ <span class="en">Strategy</span> လေ့လာခြင်း၊ <span class="en">Risk Management</span>၊ နှင့် အမှန်တကယ် အမြတ်ရသည်အထိ အဆင့်ဆင့် လမ်းညွှန်ချက်။
+      </p>
+    </div>
+    <div class="h-panel">
+      <div class="h-panel-title">// MARKET OVERVIEW</div>
+      <div class="stat-row"><span class="sr-l">DAILY VOLUME</span><span class="sr-v">$7.5 Trillion</span></div>
+      <div class="stat-row"><span class="sr-l">PAIRS AVAILABLE</span><span class="sr-v b">180+</span></div>
+      <div class="stat-row"><span class="sr-l">TRADING HOURS</span><span class="sr-v">24/5</span></div>
+      <div class="stat-row"><span class="sr-l">MIN. CAPITAL</span><span class="sr-v g">$50-$100</span></div>
+      <div class="stat-row"><span class="sr-l">LEARNING TIME</span><span class="sr-v w">6-12 လ</span></div>
+      <div class="stat-row"><span class="sr-l">PROFITABLE TRADERS</span><span class="sr-v" style="color:var(--red)">~20-30%</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll to begin</div>
+</header>
+
+<!-- ═══ NAV ═══ -->
+<nav class="snav">
+  <div class="snav-inner">
+    <button class="sn active" onclick="go('#reality')">အမှန်တရား</button>
+    <button class="sn" onclick="go('#basics')">အခြေခံ</button>
+    <button class="sn" onclick="go('#pairs')">Currency Pairs</button>
+    <button class="sn" onclick="go('#analysis')">Analysis</button>
+    <button class="sn" onclick="go('#candles')">Candlestick</button>
+    <button class="sn" onclick="go('#phases')">လေ့လာမှုဆင့်များ</button>
+    <button class="sn" onclick="go('#strategies')">Strategies</button>
+    <button class="sn" onclick="go('#risk')">Risk Management</button>
+    <button class="sn" onclick="go('#platforms')">Platforms</button>
+    <button class="sn" onclick="go('#careers')">Career</button>
+    <button class="sn" onclick="go('#tools')">Tools</button>
+    <button class="sn" onclick="go('#schedule')">Schedule</button>
+    <button class="sn" onclick="go('#dodont')">Do &amp; Don't</button>
+    <button class="sn" onclick="go('#timeline')">Timeline</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ═══ REALITY CHECK ═══ -->
+<section id="reality">
+  <div class="lbl">01 — အရေးကြီးသော သတိပေးချက်</div>
+  <h2 class="stitle">Forex Trading <span class="g">အမှန်တရား</span></h2>
+  <p class="ssub my">စတင်မလေ့လာမီ သိထားရမည့် အမှန်တရားများ — ဤအချက်များကို နားလည်မှသာ မှန်ကန်သောလမ်းကြောင်းနှင့် ဖြတ်သန်းနိုင်မည်။</p>
+
+  <div class="warn">
+    <h3>⚠ Risk Warning — အန္တရာယ်သတိပေးချက်</h3>
+    <p class="my"><span class="hl">Forex Trading သည် အမြင့်မားဆုံး Risk ပါဝင်သော ရင်းနှီးမြှုပ်နှံမှုပုံစံဖြစ်သည်။</span> လူ ၇၀-၈၀% သည် ငွေဆုံးရှုံးသည်။ သင်ဆုံးရှုံးနိုင်သော ငွေကိုသာ <span class="hlg">Trade</span> လုပ်ပါ။ <span class="hlr">Quick rich ဖြစ်မည်</span> ဟု မမျှော်လင့်ပါနှင့်။ Forex သည် Skill-based profession ဖြစ်သည် — skill မရမချင်း real money မသုံးပါနှင့်။</p>
+  </div>
+
+  <div class="terminal">
+    <h3>// Forex Trading ဆိုတာ ဘာလဲ?</h3>
+    <p class="my">
+      <span class="hl">Forex (Foreign Exchange)</span> ဆိုသည်မှာ နိုင်ငံခြားငွေကြေးများကို ဝယ်ယူ-ရောင်းချခြင်းဖြင့် အမြတ်ရယူသော ကမ္ဘာ့အကြီးဆုံး ငွေကြေးစျေးကွက်ဖြစ်သည်။ နေ့စဉ် <span class="hlg">$7.5 Trillion</span> ကျော် ကုန်သွယ်မှုပမာဏရှိသည်။<br><br>
+      ဥပမာ — <span class="hlg">EUR/USD</span> pair တွင် EUR ကို buy လုပ်ပြီး USD ကို sell လုပ်သည်ဟု ဆိုလိုသည်။ EUR တန်ဖိုး မြင့်တက်လာပါက အမြတ်ရသည်။ ကျဆင်းသွားပါက ဆုံးရှုံးသည်။<br><br>
+      Forex Market သည် <span class="hly">တနင်္လာ မနက် 00:00 မှ သောကြာ ည 10:00</span> (Myanmar Time) အထိ ၂၄ နာရီ ၅ ရက် ဖွင့်သည်။
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card"><span class="card-ic">✅</span><strong class="my">ကောင်းသောအချက်များ</strong><p class="my">ကမ္ဘာ့ကြီးမားသောစျေးကွက်၊ Low capital နှင့် စတင်နိုင်၊ ၂၄/၅ ကုန်သွယ်နိုင်၊ Leverage ကြောင့် profit ကြီးနိုင်၊ Remote work ဖြင့် အလုပ်လုပ်နိုင်</p></div>
+    <div class="card"><span class="card-ic">⚠️</span><strong class="my">အန္တရာယ်များ</strong><p class="my">Leverage ကြောင့် ဆုံးရှုံးမှု ကြီးနိုင်၊ Emotional control မရှိပါက အလျင်အမြန်ဆုံးရှုံးနိုင်၊ Scam broker များ ရှိသည်၊ Learning curve ကြာသည်</p></div>
+    <div class="card"><span class="card-ic">🧠</span><strong class="my">လိုအပ်သောအရည်အချင်း</strong><p class="my">စိတ်ခံစားချက်ကို ထိန်းချုပ်နိုင်မှု၊ ဒေတာ ခွဲခြမ်းစိတ်ဖြာနိုင်မှု၊ Patience နှင့် Discipline၊ Continuous learning habit</p></div>
+    <div class="card"><span class="card-ic">💰</span><strong class="my">ဘယ်လောက် ရနိုင်သလဲ</strong><p class="my">Consistent trader တစ်ယောက်သည် လစဉ် ၃-၁၀% ရနိုင်သည်။ Professional trader များသည် $50K-$200K+ per year ရနိုင်သည်</p><span class="earn">ပြည့်ကျပ်သော skill ရပြီးမှသာ</span></div>
+  </div>
+</section>
+
+<!-- ═══ BASICS ═══ -->
+<section id="basics">
+  <div class="lbl">02 — အခြေခံသဘောတရားများ</div>
+  <h2 class="stitle">Forex <span class="g">အခြေခံများ</span><br>— မဖြစ်မနေ သိရမည်</h2>
+
+  <div class="glos-grid">
+    <div class="glos"><span class="glos-en">Pip</span><span class="glos-my my">Currency pair တန်ဖိုး၏ အသေးဆုံး တိုင်းတာမှုယူနစ်။ EUR/USD တွင် 0.0001 = 1 pip</span></div>
+    <div class="glos"><span class="glos-en">Spread</span><span class="glos-my my">Bid price နှင့် Ask price အကြား ကွာဟချက်။ Broker ၏ fee ဖြစ်သည်</span></div>
+    <div class="glos"><span class="glos-en">Leverage</span><span class="glos-my my">ငွေနည်းနည်းနှင့် ပမာဏကြီးကြီး trade လုပ်နိုင်သော mechanism။ 1:100 leverage = $100 နှင့် $10,000 control လုပ်နိုင်</span></div>
+    <div class="glos"><span class="glos-en">Lot Size</span><span class="glos-my my">Trade volume ၏ ယူနစ်။ Standard lot = 100,000 units, Mini = 10,000, Micro = 1,000</span></div>
+    <div class="glos"><span class="glos-en">Margin</span><span class="glos-my my">Leverage trade ဖွင့်ရန် broker ထံ deposit လုပ်ရသော ငွေပမာဏ</span></div>
+    <div class="glos"><span class="glos-en">Stop Loss</span><span class="glos-my my">ဆုံးရှုံးမှုကို ကန့်သတ်ရန် သတ်မှတ်သော အလိုအလျောက် ပိတ်သည့်နေရာ</span></div>
+    <div class="glos"><span class="glos-en">Take Profit</span><span class="glos-my my">သတ်မှတ်ထားသော အမြတ်ရောက်သည်နှင့် အလိုအလျောက် ပိတ်သည့်နေရာ</span></div>
+    <div class="glos"><span class="glos-en">Long / Buy</span><span class="glos-my my">Base currency တန်ဖိုး မြင့်တက်မည်ဟု ယုံကြည်ကာ ဝယ်ယူခြင်း</span></div>
+    <div class="glos"><span class="glos-en">Short / Sell</span><span class="glos-my my">Base currency တန်ဖိုး ကျဆင်းမည်ဟု ယုံကြည်ကာ ရောင်းချခြင်း</span></div>
+    <div class="glos"><span class="glos-en">Bid / Ask Price</span><span class="glos-my my">Bid = Broker ဝယ်မည့်ဈေး (Sell ဖော်မောင်ဖော်)၊ Ask = Broker ရောင်းမည့်ဈေး (Buy ဖော်မောင်ဖော်)</span></div>
+    <div class="glos"><span class="glos-en">Equity</span><span class="glos-my my">Open position များ ပါဝင်သော Account တန်ဖိုးစုစုပေါင်း</span></div>
+    <div class="glos"><span class="glos-en">Drawdown</span><span class="glos-my my">Account balance ၏ အမြင့်ဆုံးမှ ကျဆင်းသွားသော ပမာဏ — risk ၏ အဓိကတိုင်းတာမှု</span></div>
+    <div class="glos"><span class="glos-en">Margin Call</span><span class="glos-my my">Account equity သည် required margin အောက် ကျသွားချိန် broker မှ သတိပေးခြင်း</span></div>
+    <div class="glos"><span class="glos-en">Swap / Rollover</span><span class="glos-my my">Position ကို overnight ထားသောအခါ ပေးဆောင်/ရရှိသော interest</span></div>
+    <div class="glos"><span class="glos-en">Slippage</span><span class="glos-my my">မျှော်မှန်းသောဈေးနှင့် အမှန်တကယ်ဖွင့်သောဈေး ကွာဟချက်</span></div>
+    <div class="glos"><span class="glos-en">Liquidity</span><span class="glos-my my">Market တွင် အလွယ်တကူ ဝယ်ချင်းရောင်းချင်းနိုင်မှု ပမာဏ</span></div>
+  </div>
+</section>
+
+<!-- ═══ CURRENCY PAIRS ═══ -->
+<section id="pairs">
+  <div class="lbl">03 — Currency Pairs</div>
+  <h2 class="stitle"><span class="g">Currency Pairs</span> —<br>ဘာတွေ Trade လုပ်မလဲ</h2>
+  <p class="ssub my"><span class="en">Forex Market</span> တွင် <span class="en">currency pair</span> ၁၈၀ ကျော်ရှိသည်။ Beginner တစ်ဦးအနေနှင့် အောက်ပါ major pair များမှ စတင်ပါ။</p>
+
+  <div style="overflow-x:auto;margin-bottom:20px;">
+    <table class="pair-tbl">
+      <thead>
+        <tr><th>Pair</th><th>နာမည်</th><th>Spread (avg)</th><th>Volatility</th><th>အကြံပြုချက်</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>EUR/USD</td><td class="my">Euro / US Dollar</td><td><span class="up">0.1-1.5 pip</span></td><td class="my">အလယ်အလတ်</td><td class="my"><span class="up">✓ Beginner အတွက် အကောင်းဆုံး</span></td></tr>
+        <tr><td>GBP/USD</td><td class="my">British Pound / USD</td><td><span class="up">0.5-2 pip</span></td><td class="my">မြင့်</td><td class="my">Intermediate ဖြစ်မှ trade ပါ</td></tr>
+        <tr><td>USD/JPY</td><td class="my">USD / Japanese Yen</td><td><span class="up">0.2-1.5 pip</span></td><td class="my">အလယ်အလတ်</td><td class="my"><span class="up">✓ Beginner အတွက် ကောင်း</span></td></tr>
+        <tr><td>USD/CHF</td><td class="my">USD / Swiss Franc</td><td>0.5-2 pip</td><td class="my">နိမ့်-အလယ်</td><td class="my">Stable, safe haven</td></tr>
+        <tr><td>AUD/USD</td><td class="my">Australian Dollar / USD</td><td>0.5-2 pip</td><td class="my">အလယ်အလတ်</td><td class="my">Commodity-linked</td></tr>
+        <tr><td>USD/CAD</td><td class="my">USD / Canadian Dollar</td><td>0.5-2 pip</td><td class="my">အလယ်အလတ်</td><td class="my">Oil-linked pair</td></tr>
+        <tr><td>XAU/USD</td><td class="my">Gold / USD</td><td>0.1-0.3</td><td class="my" style="color:var(--red)">အလွန်မြင့်</td><td class="my"><span class="dn">✗ Advanced only</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="terminal">
+    <h3>// Pair အမျိုးအစားများ</h3>
+    <ul>
+      <li class="my"><span style="color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.85em;">Major Pairs</span> — USD ပါဝင်သော pair များ (EUR/USD, GBP/USD, USD/JPY) — Spread အနည်းဆုံး၊ Liquidity အများဆုံး</li>
+      <li class="my"><span style="color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:.85em;">Minor Pairs (Cross Pairs)</span> — USD မပါဝင်သော pair များ (EUR/GBP, EUR/JPY) — Spread ပိုကြီး</li>
+      <li class="my"><span style="color:var(--red);font-family:'JetBrains Mono',monospace;font-size:.85em;">Exotic Pairs</span> — Developing country currencies (USD/THB, USD/SGD) — Risk အများဆုံး၊ Beginner မသုံးရ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ ANALYSIS ═══ -->
+<section id="analysis">
+  <div class="lbl">04 — Analysis Methods</div>
+  <h2 class="stitle">Analysis ၂ မျိုး —<br><span class="g">Technical vs Fundamental</span></h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="terminal">
+      <h3>// Technical Analysis</h3>
+      <p class="my">
+        <span class="hl">Chart</span> နှင့် <span class="hl">Price Action</span> ကို ကြည့်ပြီး ဈေးနှုန်း ဘယ်ဘက်သွားမည်ကို ခန့်မှန်းခြင်း။<br><br>
+        အသုံးပြုသောအရာများ — <span class="hlg">Candlestick pattern, Support & Resistance, Trend line, Moving Average, RSI, MACD, Fibonacci, Bollinger Bands</span><br><br>
+        Beginner များ ဤနည်းမှ <span class="hly">စတင်ပါ</span>
+      </p>
+    </div>
+    <div class="terminal" style="border-top-color:var(--gold)">
+      <h3 style="color:var(--gold)">// Fundamental Analysis</h3>
+      <p class="my">
+        နိုင်ငံ၏ စီးပွားရေးအခြေအနေ၊ Central bank policy၊ News event များကို ကြည့်ပြီး currency တန်ဖိုး ခန့်မှန်းခြင်း။<br><br>
+        အသုံးပြုသောအရာများ — <span class="hlg">GDP, Inflation rate, Interest rate, NFP (Non-Farm Payroll), CPI, FOMC meeting</span><br><br>
+        <span class="hly">Intermediate level</span> မှ ပေါင်းစပ်လေ့လာပါ
+      </p>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <h3>// Indicator များ — အသုံးအများဆုံး</h3>
+    <ul>
+      <li class="my"><span class="hlg">Moving Average (MA)</span> — Trend ကို သိရှိစေသည်။ MA 50, MA 100, MA 200 အသုံးများသည်</li>
+      <li class="my"><span class="hlg">RSI (Relative Strength Index)</span> — Overbought (70+) နှင့် Oversold (30-) ကို ဖော်ပြသည်</li>
+      <li class="my"><span class="hlg">MACD</span> — Trend change နှင့် momentum ကို ဖော်ပြသည်</li>
+      <li class="my"><span class="hlg">Bollinger Bands</span> — Volatility နှင့် potential breakout ကို ဖော်ပြသည်</li>
+      <li class="my"><span class="hlg">Fibonacci Retracement</span> — Support/Resistance level များကို သိရှိစေသည် (23.6%, 38.2%, 50%, 61.8%)</li>
+      <li class="my"><span class="hlg">Stochastic Oscillator</span> — Short-term overbought/oversold condition ကို ဖော်ပြသည်</li>
+      <li class="my"><span class="hlg">ATR (Average True Range)</span> — Market volatility ကို တိုင်းတာသည်</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ CANDLESTICK ═══ -->
+<section id="candles">
+  <div class="lbl">05 — Candlestick Patterns</div>
+  <h2 class="stitle"><span class="g">Candlestick</span> Patterns —<br>မဖြစ်မနေ သိရမည့်များ</h2>
+
+  <!-- visual demo -->
+  <div style="background:var(--bg3);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:3px;color:var(--grey2);margin-bottom:14px;text-transform:uppercase;">// Candlestick Structure</div>
+    <div style="display:flex;align-items:center;gap:40px;flex-wrap:wrap;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+          <div style="width:2px;height:20px;background:var(--green);"></div>
+          <div style="width:16px;height:40px;background:var(--green);border-radius:1px;"></div>
+          <div style="width:2px;height:12px;background:var(--green);"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--green);">Bullish</div>
+        <div style="font-size:8px;color:var(--grey2);text-align:center;max-width:80px;" class="my">ဈေး မြင့်တက်သောနေ့</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+          <div style="width:2px;height:20px;background:var(--red);"></div>
+          <div style="width:16px;height:40px;background:var(--red);border-radius:1px;"></div>
+          <div style="width:2px;height:12px;background:var(--red);"></div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--red);">Bearish</div>
+        <div style="font-size:8px;color:var(--grey2);text-align:center;max-width:80px;" class="my">ဈေး ကျဆင်းသောနေ့</div>
+      </div>
+      <div style="flex:1;min-width:200px;">
+        <div style="font-size:.82rem;color:var(--grey);line-height:2;" class="my">
+          <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Upper Wick</span> — High ဈေး<br>
+          <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Body Top</span> — Close (Bullish) / Open (Bearish)<br>
+          <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Body Bottom</span> — Open (Bullish) / Close (Bearish)<br>
+          <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Lower Wick</span> — Low ဈေး
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-ic">🕯️</span>
+      <strong>Doji</strong>
+      <span class="en-tag">Reversal signal</span>
+      <p class="my">Open နှင့် Close ဈေး တူညီသောအခါ ဖြစ်ပေါ်သည်။ Market indecision ကို ဖော်ပြပြီး trend reversal ဖြစ်နိုင်သည်ဟု သတိပေးသည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">🔨</span>
+      <strong>Hammer</strong>
+      <span class="en-tag">Bullish reversal</span>
+      <p class="my">ရှည်သော lower wick နှင့် small body ရှိသည်။ Downtrend အောက်ဖက်တွင် ပေါ်ပါက Buy signal ဖြစ်သည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">⭐</span>
+      <strong>Shooting Star</strong>
+      <span class="en-tag">Bearish reversal</span>
+      <p class="my">ရှည်သော upper wick နှင့် small body ရှိသည်။ Uptrend အပေါ်ဖက်တွင် ပေါ်ပါက Sell signal ဖြစ်သည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">🕯️</span>
+      <strong>Engulfing Pattern</strong>
+      <span class="en-tag">Strong reversal</span>
+      <p class="my">Bullish engulfing — ကြီးသော green candle ကို red candle ဖုံးလွှမ်းသည်။ Bearish engulfing — ကြီးသော red candle ကို green ဖုံးလွှမ်းသည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">⭐</span>
+      <strong>Morning Star</strong>
+      <span class="en-tag">Bullish reversal</span>
+      <p class="my">Candle ၃ ချောင်းနှင့် ဖွဲ့စည်းသည်။ Downtrend ပြီးပြီးချင်း ပေါ်ပါက strong buy signal ဖြစ်သည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">🕯️</span>
+      <strong>Harami</strong>
+      <span class="en-tag">Reversal pattern</span>
+      <p class="my">ကြီးသော candle တစ်ချောင်းနှင့် ၎င်း၏ body ထဲတွင် ပါဝင်သော သေးငယ်သော candle တစ်ချောင်း — reversal ဖြစ်နိုင်ကြောင်း ပြသည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">📊</span>
+      <strong>Marubozu</strong>
+      <span class="en-tag">Strong momentum</span>
+      <p class="my">Wick မပါဘဲ full body candle ဖြစ်သည်။ Strong bullish/bearish momentum ရှိကြောင်း ပြသပြီး trend ဆက်လက်သွားနိုင်သည်</p>
+    </div>
+    <div class="card">
+      <span class="card-ic">🕯️</span>
+      <strong>Spinning Top</strong>
+      <span class="en-tag">Indecision</span>
+      <p class="my">အပေါ်နှင့် အောက် wick အတူတူရှည်ပြီး small body ရှိသည်။ Market uncertainty ကို ဖော်ပြသည်</p>
+    </div>
+  </div>
+
+  <div style="background:var(--bg3);border:1px solid var(--border);border-left:3px solid var(--gold);padding:18px 22px;margin-top:14px;">
+    <h4 style="font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:2px;color:var(--gold);margin-bottom:8px;text-transform:uppercase;">// Chart Pattern များ — မဖြစ်မနေ သိရမည်</h4>
+    <p style="font-size:.85rem;color:var(--grey);line-height:1.82;" class="my">
+      <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Head and Shoulders</span> — Trend reversal ၏ strongest signal ။ 
+      <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Double Top/Bottom</span> — Resistance/Support ကို နှစ်ကြိမ် test ပြီး reverse ဖြစ်ခြင်း။ 
+      <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Triangle Pattern</span> (Ascending, Descending, Symmetrical) — Breakout ဖြစ်တော့မည် ကို ပြသည်။ 
+      <span style="color:var(--green);font-family:'JetBrains Mono',monospace;">Flag & Pennant</span> — Strong trend ဆက်လက်သွားမည် ကို ပြသည်
+    </p>
+  </div>
+</section>
+
+<!-- ═══ PHASES ═══ -->
+<section id="phases">
+  <div class="lbl">06 — လေ့လာမှုဆင့်များ</div>
+  <h2 class="stitle">အဆင့် <span class="g">၇ ဆင့်</span> —<br>Zero မှ Profitable Trader</h2>
+
+  <div class="phase-list">
+
+    <!-- Phase 1 -->
+    <div class="phase open">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">01</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၁-၂ · Absolute Beginner</div>
+          <h3 class="my">အခြေခံသဘောတရားများ — Demo Account ဖွင့်ပါ</h3>
+        </div>
+        <div class="ph-arr">▲</div>
+      </div>
+      <div class="ph-body open">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Real money ကို Demo account ပြည့်မမြောက်မချင်း မသုံးပါနှင့်။ Demo account တွင် အနည်းဆုံး ၃ လ consistently profit ရမှသာ real account ဖွင့်ပါ။</span></div>
+        <ul class="sl">
+          <li><div class="sl-i">📚</div><div class="sl-c"><strong class="my">Forex အခြေခံများ လေ့လာပါ</strong><span class="my">Pip, Spread, Leverage, Lot size, Margin, Stop Loss, Take Profit — ဤ terms များကို နားလည်အောင် လေ့လာပါ။ Investopedia.com၊ BabyPips.com (အကောင်းဆုံး free resource) မှ စတင်ပါ</span><span class="tip">→ BabyPips.com School of Pipsology — Beginner အတွက် အကောင်းဆုံး free course</span></div></li>
+          <li><div class="sl-i">💻</div><div class="sl-c"><strong><span class="en">Demo Account</span> ဖွင့်ပါ</strong><span class="my">MetaTrader 4 (MT4) သို့မဟုတ် MetaTrader 5 (MT5) ကို install လုပ်ပါ။ Reputable broker တစ်ခုတွင် demo account ဖွင့်ပြီး $10,000 virtual money ဖြင့် trade လုပ်ကြည့်ပါ</span><span class="code">MT4/MT5 → Broker Demo Account → Virtual $10,000</span></div></li>
+          <li><div class="sl-i">📊</div><div class="sl-c"><strong><span class="en">Chart</span> ကို နားလည်ပါ</strong><span class="my">Line chart, Bar chart, <span class="en">Candlestick chart</span> — ၃ မျိုး နားလည်ပါ။ Candlestick chart ကိုသာ professional trader များ အသုံးပြုသည်။ Timeframe များကို (M1, M5, M15, H1, H4, D1, W1) နားလည်ပါ</span></div></li>
+          <li><div class="sl-i">🕯️</div><div class="sl-c"><strong class="my">အဓိက <span class="en">Candlestick Pattern</span> ၁၀ ခု မှတ်ပါ</strong><span class="my">Doji, Hammer, Shooting Star, Engulfing, Morning Star, Evening Star — ဤ pattern များကို chart ပေါ်တွင် မြင်နိုင်အောင် လေ့ကျင့်ပါ</span></div></li>
+          <li><div class="sl-i">📈</div><div class="sl-c"><strong><span class="en">Support & Resistance</span> ကို သိပါ</strong><span class="my">Support — ဈေးနှုန်း ကျဆင်းလာသောအခါ ထပ်ခါထပ်ခါ ရပ်နေသောနေရာ။ Resistance — ဈေးနှုန်း တက်လာသောအခါ ထပ်ခါထပ်ခါ ရပ်နေသောနေရာ။ ဤ ၂ ချက်သည် trading ၏ အဓိကအခြေခံဖြစ်သည်</span></div></li>
+          <li><div class="sl-i">📰</div><div class="sl-c"><strong><span class="en">Economic Calendar</span> ကို ကြည့်ပါ</strong><span class="my">Investing.com/economic-calendar — News event မထွက်မီ၊ ထွက်နေစဉ်ဆောင်ရွက်ချိန် trade မဖွင့်ပါနှင့်။ High impact news (red folder) ဖြစ်ပါက trade ကို ရပ်ထားပါ</span><span class="tip">→ NFP (Non-Farm Payroll) ထွက်သောနေ့ Beginner များ ကင်းဝေးပါ</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">02</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၂-၄ · Intermediate Beginner</div>
+          <h3 class="my">Technical Analysis နှင့် Trading System တည်ဆောက်ခြင်း</h3>
+        </div>
+        <div class="ph-arr">▼</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Trading system တစ်ခုကို 100 trades နှင့် backtest လုပ်ပါ။ Win rate မှတ်ထားပါ။ System မရှိဘဲ trade မလုပ်ပါနှင့် — random trading သည် random result ကိုသာ ပေးသည်</span></div>
+        <div class="subh">// Technical Analysis အတိမ်အနက်</div>
+        <ul class="sl">
+          <li><div class="sl-i">📉</div><div class="sl-c"><strong><span class="en">Trend Analysis</span> — Trend သိနည်း</strong><span class="my">Uptrend — Higher highs, higher lows ။ Downtrend — Lower highs, lower lows ။ Sideways — Range bound ။ "Trend is your friend" — trend နှင့်အတူ trade လုပ်ပါ၊ တဆန့်ခတ်မလုပ်ပါနှင့်</span><span class="code">Rule: Only buy in uptrend, only sell in downtrend</span></div></li>
+          <li><div class="sl-i">📏</div><div class="sl-c"><strong><span class="en">Trend Line</span> ဆွဲနည်း</strong><span class="my">Uptrend တွင် — ၂ ချက်နှင့်သာ higher lows ချိတ်ဆက်ပြီး line ဆွဲသည်။ Downtrend တွင် — lower highs ချိတ်ဆက်ပြီး line ဆွဲသည်</span></div></li>
+          <li><div class="sl-i">〽️</div><div class="sl-c"><strong><span class="en">Moving Average</span> အသုံးပြုနည်း</strong><span class="my">MA 50 ကို MA 200 ဖြတ်ကျော်တက်သောအခါ — Golden Cross (Buy signal) ။ MA 50 ကို MA 200 ဖြတ်ကျော်ဆင်းသောအခါ — Death Cross (Sell signal)</span></div></li>
+          <li><div class="sl-i">💹</div><div class="sl-c"><strong><span class="en">RSI + MACD</span> ပေါင်းစပ်အသုံးပြုခြင်း</strong><span class="my">RSI 30 အောက် ကျပြီး MACD bullish crossover ဖြစ်ပါက Strong buy signal ။ RSI 70 ကျော်ပြီး MACD bearish crossover ဖြစ်ပါက Strong sell signal</span></div></li>
+        </ul>
+        <div class="subh">// Trading System တည်ဆောက်ခြင်း</div>
+        <ul class="sl">
+          <li><div class="sl-i">🔧</div><div class="sl-c"><strong class="my">Trading Strategy တစ်ခု ရွေးချယ်ပါ</strong><span class="my">Beginner အတွက် — Trend Following strategy မှ စတင်ပါ။ Support/Resistance level တွင် bounce ဖြစ်ချိန် trend direction နှင့်အတူ trade ဝင်ပါ</span></div></li>
+          <li><div class="sl-i">📋</div><div class="sl-c"><strong><span class="en">Trading Plan</span> ရေးပါ</strong><span class="my">Trade မဝင်မီ — Entry point ဘယ်မှာ? Stop loss ဘယ်မှာ? Take profit ဘယ်မှာ? Lot size ဘယ်လောက်? ဤ ၄ ချက်ကို အမြဲတမ်း ကြိုတင်သတ်မှတ်ပါ</span></div></li>
+          <li><div class="sl-i">📓</div><div class="sl-c"><strong><span class="en">Trading Journal</span> ထိန်းသိမ်းပါ</strong><span class="my">Trade တိုင်းကို မှတ်ထားပါ — Entry, Exit, Reason, Result, Emotion ။ ၁ လပြည့်သောအခါ ပြန်လှန်ကြည့်ပြီး မှားနေသောအပိုင်းများကို ပြင်ဆင်ပါ</span><span class="tip">→ ကိုယ်ပိုင်ဆုံးရှုံးမှုမှ သင်ကြားရသော lesson သည် ကြေးနဲ့ ဖတ်ရသောသင်ခန်းစာဖြစ်သည်</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">03</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၃-၅ · Intermediate</div>
+          <h3 class="my">Risk Management — အဓိကကျဆုံး ကျွမ်းကျင်မှု</h3>
+        </div>
+        <div class="ph-arr">▼</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Risk management ကို မကျွမ်းကျင်ဘဲ profit ရနိုင်သည် ဟူ၍မရှိပေ။ ဤအဆင့်ကို skipping မလုပ်ပါနှင့် — ၉၀% သော ဆုံးရှုံးသော trader များသည် risk management မကောင်းသောကြောင့် ဖြစ်သည်</span></div>
+        <ul class="sl">
+          <li><div class="sl-i">🛡️</div><div class="sl-c"><strong><span class="en">1% Rule</span> — Golden Rule of Trading</strong><span class="my">Trade တစ်ခုတွင် account balance ၏ ၁% ထက်ပိုဆုံးမည့် position မဖွင့်ပါနှင့်။ Account $1,000 ရှိပါက တစ်ကြိမ် maximum risk = $10 သာဖြစ်သည်</span><span class="code">Max Risk per Trade = Account Balance × 1%</span></div></li>
+          <li><div class="sl-i">⚖️</div><div class="sl-c"><strong><span class="en">Risk:Reward Ratio</span></strong><span class="my">အနည်းဆုံး 1:2 ratio ကို ထိန်းသိမ်းပါ — $10 risk ဖြစ်ပါက $20 profit ရမှ trade ဝင်ပါ။ 1:3 ratio ဖြင့် win rate ၄၀% သာရှိသော်လည်း profitable ဖြစ်နိုင်သည်</span><span class="code">Good trade: Stop Loss 20 pip → Take Profit 40 pip (1:2)</span></div></li>
+          <li><div class="sl-i">📍</div><div class="sl-c"><strong><span class="en">Stop Loss</span> သတ်မှတ်နည်း</strong><span class="my">မဖြစ်မနေ Stop Loss ထားပါ — ထားပါက ဆုံးရှုံးမှုကို ကန့်သတ်နိုင်သည်။ Support/Resistance ၏ ကျော်ဖက်တွင် ထားပါ။ Random pips မသုံးပါနှင့် — logical level ကို သုံးပါ</span></div></li>
+          <li><div class="sl-i">🔢</div><div class="sl-c"><strong><span class="en">Position Sizing</span></strong><span class="my">Lot size ကို risk ပမာဏနှင့် stop loss distance ကို ကြည့်ပြီး တွက်ပါ။ ကျပန်းသော lot size မသုံးပါနှင့်</span><span class="code">Lot Size = (Account Balance × Risk%) ÷ (Stop Loss in pips × Pip Value)</span></div></li>
+          <li><div class="sl-i">🧘</div><div class="sl-c"><strong><span class="en">Emotional Control</span> — Trading Psychology</strong><span class="my">Fear of Missing Out (FOMO) ကြောင့် late entry မဝင်ပါနှင့်။ ဆုံးရှုံးပြီးနောက် revenge trade မလုပ်ပါနှင့်။ Profit ရနေသောအခါ greedy မဖြစ်ပါနှင့်</span><span class="tip">→ ဆုံးရှုံးခဲ့သောနေ့ — computer ပိတ်၊ rest ယူ၊ နောက်ရက်ပြန်မဖွင့်ပါနှင့်</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">04</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၄-၆ · Advanced Beginner</div>
+          <h3 class="my">Multiple Timeframe Analysis နှင့် Strategy ပြည့်ဝခြင်း</h3>
+        </div>
+        <div class="ph-arr">▼</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Higher timeframe (D1, H4) မှ trend ကြည့်ပြီး lower timeframe (H1, M15) မှ entry ဝင်ပါ — ဤ multi-timeframe approach သည် win rate ကို သိသိသာသာ တိုးစေသည်</span></div>
+        <ul class="sl">
+          <li><div class="sl-i">🔭</div><div class="sl-c"><strong><span class="en">Multi-Timeframe Analysis</span></strong><span class="my">D1 chart — Overall trend ကြည့်ပါ။ H4 chart — Entry zone ကြည့်ပါ။ H1/M15 chart — Precise entry ကြည့်ပါ။ ၃ timeframe လုံး agree မဖြစ်ပါက trade မဝင်ပါနှင့်</span></div></li>
+          <li><div class="sl-i">📐</div><div class="sl-c"><strong><span class="en">Fibonacci Retracement</span> အသုံးပြုနည်း</strong><span class="my">Swing high မှ swing low အထိ draw ဆွဲပြီး 38.2%, 50%, 61.8% level များတွင် retracement ဖြစ်ချိန် entry ရှာပါ။ 61.8% "Golden Ratio" level သည် အကောင်းဆုံး entry zone</span></div></li>
+          <li><div class="sl-i">🔲</div><div class="sl-c"><strong><span class="en">Price Action Trading</span></strong><span class="my">Indicator နည်းနည်းသာသုံးပြီး ဈေးနှုန်း movement ကိုယ်တိုင်ကို ကြည့်ပြီး trade ဆုံးဖြတ်ခြင်း။ Key level တွင် candlestick confirmation ကိုကြည့်ပြီး entry ဝင်ပါ</span></div></li>
+          <li><div class="sl-i">⏰</div><div class="sl-c"><strong><span class="en">Trading Session</span> နားလည်ပါ</strong><span class="my">London Session (15:00-00:00 Myanmar Time) — ပထမဆုံး high volatility ။ New York Session (20:00-05:00 Myanmar Time) — ဒုတိယ high volatility ။ London+New York overlap (20:00-00:00) — အကြီးဆုံး movement ဖြစ်တတ်သည်</span><span class="tip">→ Asian session (06:00-14:00 Myanmar Time) တွင် major pairs Sideways ဖြစ်တတ်သည်</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">05</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၅-၈ · Demo Mastery</div>
+          <h3 class="my">Demo Account တွင် ၃ လ Consistently Profitable ဖြစ်ပါ</h3>
+        </div>
+        <div class="ph-arr">▼</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Demo account တွင် month ၃ ဆက်တိုက် profit ရမှသာ real money trade ဝင်ပါ။ Demo profit ကြီးကြောင်း real account တွင်လည်း profit ရမည်ဟု မဆိုနိုင်ပါ — emotion ကြောင့် result ကွာသွားနိုင်သည်</span></div>
+        <ul class="sl">
+          <li><div class="sl-i">📊</div><div class="sl-c"><strong class="my">Win Rate နှင့် Profit Factor တွက်ပါ</strong><span class="my">Win Rate ၄၀-50% ရှိပြီး Risk:Reward 1:2 ထားနိုင်ပါက consistently profitable ဖြစ်နိုင်သည်။ Win rate ၇၀% ရသော်လည်း Risk:Reward 1:0.5 သာရှိပါက ဆုံးရှုံးနိုင်သည်</span></div></li>
+          <li><div class="sl-i">🔬</div><div class="sl-c"><strong><span class="en">Backtest</span> လုပ်ပါ</strong><span class="my">သင်၏ strategy ကို historical data ဖြင့် test လုပ်ပါ။ TradingView.com တွင် chart rewind feature ဖြင့် past data ပေါ်တွင် strategy ကို simulate လုပ်ကြည့်ပါ</span><span class="code">100 trades backtest = meaningful statistical data</span></div></li>
+          <li><div class="sl-i">🧪</div><div class="sl-c"><strong><span class="en">Forward Test (Demo)</span></strong><span class="my">Backtest ပြီးနောက် demo account ပေါ်တွင် ၃ လ live trade lsanite ကောင်းကောင်း test လုပ်ပါ — ဒါမှ results real world condition ကို reflect လုပ်မည်</span></div></li>
+          <li><div class="sl-i">📝</div><div class="sl-c"><strong class="my">နေ့တိုင်း Journal ရေးပါ</strong><span class="my">ကောင်းသောရလဒ်ဖြင့် week ပြီးသောအခါ ဘာကြောင့်ကောင်းသနည်း ရေးပါ။ ဆိုးသောရလဒ်ဖြင့် ပြီးသောအခါ ဘာကြောင့်ဆိုးသနည်း ရေးပါ</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 6 -->
+    <div class="phase">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">06</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၇-၁၀ · Real Account Beginner</div>
+          <h3 class="my">Real Account — နည်းသောငွေနှင့် စတင်ပါ</h3>
+        </div>
+        <div class="ph-arr">▼</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Real account တွင် $100-$200 နှင့်သာ စတင်ပါ။ ဆုံးရှုံးသော်လည်း ဘဝ မပျက်သည့် ငွေပမာဏသာ ထည့်ပါ။ Real account တွင် emotion ပိုကြီးမည် — demo ကထက် conservative ဖြစ်ရမည်</span></div>
+        <ul class="sl">
+          <li><div class="sl-i">🏦</div><div class="sl-c"><strong class="my">Regulated Broker ရွေးချယ်ပါ</strong><span class="my">FCA (UK), ASIC (Australia), CySEC (Cyprus) regulated broker ကိုသာ သုံးပါ။ Scam broker မဆုံးထိ ရှောင်ကွင်းပါ — ငွေ ထည့်ပြီးချင်း ဆုံးရှုံးနိုင်သည်</span><span class="tip">→ Recommended: IC Markets, Pepperstone, XM (regulated, Myanmar friendly)</span></div></li>
+          <li><div class="sl-i">💰</div><div class="sl-c"><strong class="my">Capital Management</strong><span class="my">$100-$500 ဖြင့် စတင်ပါ။ ၀.၀၁ micro lot နှင့် trade ဝင်ပါ။ Real account တွင်လည်း demo ကဲ့သို့ plan အတိုင်းသာ trade လုပ်ပါ</span></div></li>
+          <li><div class="sl-i">📏</div><div class="sl-c"><strong class="my">Capital ကို တဖြည်းဖြည်းချဲ့ပါ</strong><span class="my">Real account ပေါ်တွင် ၃ လ consecutive profit ရမှ capital ကို double လုပ်ပါ။ Profit ကို withdraw မလုပ်ဘဲ compound ဖြစ်အောင် account ထဲပြန်ထည့်ပြီး grow လုပ်ပါ</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Phase 7 -->
+    <div class="phase">
+      <div class="ph-hd" onclick="tog(this)">
+        <div class="ph-num">07</div>
+        <div class="ph-lbl">
+          <div class="ph-tag">လ ၁၂+ · Professional Level</div>
+          <h3 class="my">Professional Trader — Consistent Profits ရစေရန်</h3>
+        </div>
+        <div class="ph-arr">▼</div>
+      </div>
+      <div class="ph-body">
+        <div class="ph-note"><strong>MANDATE</strong><span class="my"> Professional trader တစ်ဦးသည် profit ကြီးများ ရရန်ကြိုးစားသည်မဟုတ် — consistent small profits ကို compound ဖြစ်အောင် ထိန်းသိမ်းနိုင်ရန် ကြိုးစားသည်</span></div>
+        <ul class="sl">
+          <li><div class="sl-i">🏆</div><div class="sl-c"><strong class="my">Trading ကို Business ကဲ့သို့ ကိုင်တွယ်ပါ</strong><span class="my">Monthly profit target သတ်မှတ်ပါ (realistic: 3-8%)။ Maximum drawdown limit ထားပါ (20% ကျော်ပါက trading ကို stop ပြီး review လုပ်ပါ)။ Trading hours fix ထားပါ</span></div></li>
+          <li><div class="sl-i">📈</div><div class="sl-c"><strong><span class="en">Compound Growth</span> — ငွေကို grow လုပ်ပါ</strong><span class="my">Monthly 5% ရပါက $1,000 သည် ၁ နှစ်တွင် $1,796 ဖြစ်မည်။ ၃ နှစ်တွင် $5,791 ဖြစ်မည်</span><span class="code">$1,000 × (1.05)^12 = $1,796 (1 year compound at 5%/month)</span></div></li>
+          <li><div class="sl-i">🤝</div><div class="sl-c"><strong><span class="en">Prop Firm Trading</span></strong><span class="my">FTMO, MyForexFunds, The5ers ကဲ့သို့ prop firm challenge pass ဖြင့် $10,000-$200,000 capital ကို trade လုပ်ပြီး profit ကို 70-90% ရနိုင်သည်</span><span class="tip">→ Prop firm = ကိုယ်ပိုင် capital မလိုဘဲ professional level ရောက်နိုင်သောနည်းလမ်း</span></div></li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ STRATEGIES ═══ -->
+<section id="strategies">
+  <div class="lbl">07 — Trading Strategies</div>
+  <h2 class="stitle"><span class="g">Strategy</span> များ —<br>Beginner မှ Advanced</h2>
+
+  <div class="strat-grid">
+    <div class="strat">
+      <span class="st-en">TREND FOLLOWING</span>
+      <strong class="my">Trend Following Strategy</strong>
+      <p class="my">Trend direction ဖော်ထုတ်ပြီး trend နှင့်အညီသာ trade ဝင်ခြင်း။ MA crossover, Trend line breakout ကို signal အဖြစ်သုံးသည်</p>
+      <div class="st-tf">Timeframe: H1, H4, D1</div>
+      <div class="st-risk" style="color:var(--green)">Risk Level: နိမ့် — Beginner ၁ ခုကောင်း</div>
+    </div>
+    <div class="strat">
+      <span class="st-en">SUPPORT & RESISTANCE</span>
+      <strong class="my">Support & Resistance Trading</strong>
+      <p class="my">Key level တွင် bounce ဖြစ်ချိန် entry ဝင်ခြင်း။ Support level တွင် buy, Resistance level တွင် sell လုပ်ခြင်း</p>
+      <div class="st-tf">Timeframe: H1, H4</div>
+      <div class="st-risk" style="color:var(--green)">Risk Level: နိမ့်-အလယ် — Beginner ကောင်း</div>
+    </div>
+    <div class="strat">
+      <span class="st-en">BREAKOUT TRADING</span>
+      <strong class="my">Breakout Strategy</strong>
+      <p class="my">Support/Resistance ကို ဈေးနှုန်း ဖြတ်ကျော်သောအခါ breakout direction ဖြင့် trade ဝင်ခြင်း</p>
+      <div class="st-tf">Timeframe: H1, H4</div>
+      <div class="st-risk" style="color:var(--gold)">Risk Level: အလယ် — False breakout ကို သတိထားပါ</div>
+    </div>
+    <div class="strat">
+      <span class="st-en">SCALPING</span>
+      <strong class="my">Scalping Strategy</strong>
+      <p class="my">M1-M15 timeframe တွင် မိနစ်အနည်းငယ်မှ တစ်နာရီအတွင်း ဝင်-ထွက်ကာ Small profit များ accumulate ဖြစ်အောင် trade ဝင်ခြင်း</p>
+      <div class="st-tf">Timeframe: M1, M5, M15</div>
+      <div class="st-risk" style="color:var(--red)">Risk Level: မြင့် — Beginner မသင့်လျော်</div>
+    </div>
+    <div class="strat">
+      <span class="st-en">SWING TRADING</span>
+      <strong class="my">Swing Trading</strong>
+      <p class="my">ရက်နှင့် တစ်ပတ်ကြာ trade ကို hold ထားပြီး swing high/low ကြား profit ရယူခြင်း</p>
+      <div class="st-tf">Timeframe: H4, D1</div>
+      <div class="st-risk" style="color:var(--green)">Risk Level: နိမ့်-အလယ် — Part-time trader ကောင်း</div>
+    </div>
+    <div class="strat">
+      <span class="st-en">PRICE ACTION</span>
+      <strong class="my">Pure Price Action Trading</strong>
+      <p class="my">Indicator မသုံးဘဲ candlestick pattern, chart pattern နှင့် key level ကိုသာ အခြေပြုကာ trade ဝင်ခြင်း</p>
+      <div class="st-tf">Timeframe: H1, H4, D1</div>
+      <div class="st-risk" style="color:var(--gold)">Risk Level: အလယ် — Intermediate ဖြစ်မှ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RISK MANAGEMENT ═══ -->
+<section id="risk">
+  <div class="lbl">08 — Risk Management</div>
+  <h2 class="stitle"><span class="g">Risk Management</span> —<br>Trader ကို ဘဝမပျက်ဘဲ ကာကွယ်ခြင်း</h2>
+
+  <div class="terminal">
+    <h3>// Risk Management Rules — မဖြစ်မနေ လိုက်နာရမည်</h3>
+    <ul>
+      <li class="my"><span class="hlg">1% Rule</span> — Trade တစ်ခုတွင် account ၏ ၁% ထက်မပို risk ယူပါ</li>
+      <li class="my"><span class="hlg">2% Daily Loss Limit</span> — တစ်နေ့တာ ၂% ဆုံးရှုံးပါက ထို့နေ့ trade ရပ်ပါ</li>
+      <li class="my"><span class="hlg">6% Monthly Loss Limit</span> — တစ်လ ၆% ဆုံးရှုံးပါက strategy ကို review လုပ်ပါ</li>
+      <li class="my"><span class="hlg">Never Move Stop Loss</span> — Stop loss ကို loss direction ဆီ ဘယ်တော့မှ ရွှေ့မပါနှင့်</li>
+      <li class="my"><span class="hlg">Never Martingale</span> — ဆုံးရှုံးလျှင် double lot ဖြင့် recover လုပ်ဆိုသော method = account blow ဖြစ်သည်</li>
+      <li class="my"><span class="hlg">Correlation Risk</span> — EUR/USD နှင့် GBP/USD တစ်ပြိုင်တည်း long မဝင်ပါနှင့် — ၂ ခုလုံး correlate ဖြစ်သောကြောင့် double risk ဖြစ်သည်</li>
+    </ul>
+  </div>
+
+  <div class="risk-grid">
+    <div class="risk-card"><div class="rc-lbl">Scalping Risk</div><div class="rc-bar"><div class="rc-fill" style="width:90%;background:var(--red);"></div></div><div class="rc-note">မြင့်မားသော risk</div></div>
+    <div class="risk-card"><div class="rc-lbl">Day Trading Risk</div><div class="rc-bar"><div class="rc-fill" style="width:70%;background:linear-gradient(90deg,var(--gold),var(--red));"></div></div><div class="rc-note">အလယ်မြင့် risk</div></div>
+    <div class="risk-card"><div class="rc-lbl">Swing Trading Risk</div><div class="rc-bar"><div class="rc-fill" style="width:50%;background:var(--gold);"></div></div><div class="rc-note">အလယ် risk</div></div>
+    <div class="risk-card"><div class="rc-lbl">Position Trading Risk</div><div class="rc-bar"><div class="rc-fill" style="width:35%;background:var(--green);"></div></div><div class="rc-note">နိမ့်မြင့် risk</div></div>
+    <div class="risk-card"><div class="rc-lbl">High Leverage (1:500)</div><div class="rc-bar"><div class="rc-fill" style="width:95%;background:var(--red);"></div></div><div class="rc-note">Extreme risk</div></div>
+    <div class="risk-card"><div class="rc-lbl">Low Leverage (1:10)</div><div class="rc-bar"><div class="rc-fill" style="width:20%;background:var(--green);"></div></div><div class="rc-note">နိမ့်သော risk</div></div>
+  </div>
+</section>
+
+<!-- ═══ PLATFORMS ═══ -->
+<section id="platforms">
+  <div class="lbl">09 — Platforms & Brokers</div>
+  <h2 class="stitle"><span class="g">Platform</span> နှင့် Broker<br>ရွေးချယ်နည်း</h2>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+    <div class="terminal">
+      <h3>// Trading Platform များ</h3>
+      <ul>
+        <li class="my"><span class="hlg">MetaTrader 4 (MT4)</span> — ကမ္ဘာ့အသုံးများဆုံး platform ။ Forex trading အတွက် standard ။ Expert Advisor (auto trading) ထည့်နိုင်</li>
+        <li class="my"><span class="hlg">MetaTrader 5 (MT5)</span> — MT4 ၏ upgraded version ။ More timeframes, more indicators</li>
+        <li class="my"><span class="hlg">TradingView</span> — Chart analysis အတွက် အကောင်းဆုံး web-based platform ။ Free version ကောင်း</li>
+        <li class="my"><span class="hlg">cTrader</span> — ECN trading အတွက် ကောင်း၊ faster execution</li>
+      </ul>
+    </div>
+    <div class="terminal" style="border-top-color:var(--gold)">
+      <h3 style="color:var(--gold)">// Broker ရွေးချယ်ရာတွင် ကြည့်ရမည့်အချက်</h3>
+      <ul>
+        <li class="my"><span class="hly">Regulation</span> — FCA, ASIC, CySEC regulated ဖြစ်မဖြစ် စစ်ဆေးပါ</li>
+        <li class="my"><span class="hly">Spread</span> — Low spread broker ကို ရှာပါ (EUR/USD ≤ 1 pip)</li>
+        <li class="my"><span class="hly">Execution Speed</span> — Slippage နည်းသော broker</li>
+        <li class="my"><span class="hly">Deposit/Withdrawal</span> — Myanmar မှ ငွေပို့ / ငွေရ ဆောင်ရွက်မှု စစ်ဆေးပါ</li>
+        <li class="my"><span class="hly">Customer Support</span> — ၂၄/၅ support ရှိမရှိ</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="acc-grid">
+    <div class="acc">
+      <span class="acc-en">DEMO ACCOUNT</span>
+      <strong class="my">Demo Account</strong>
+      <p class="my">Virtual money ဖြင့် real market condition တွင် trade လေ့လာနိုင်သည်</p>
+      <div class="amt">Free — ငွေမလိုအပ်</div>
+    </div>
+    <div class="acc">
+      <span class="acc-en">MICRO ACCOUNT</span>
+      <strong class="my">Micro Account</strong>
+      <p class="my">$50-$100 နှင့် စတင်နိုင်သော small size account</p>
+      <div class="amt">$50-$100 deposit</div>
+    </div>
+    <div class="acc">
+      <span class="acc-en">STANDARD ACCOUNT</span>
+      <strong class="my">Standard Account</strong>
+      <p class="my">Professional trader များ အသုံးပြုသော account</p>
+      <div class="amt">$500+ deposit</div>
+    </div>
+    <div class="acc">
+      <span class="acc-en">PROP FIRM ACCOUNT</span>
+      <strong class="my">Prop Firm</strong>
+      <p class="my">Challenge pass ဖြင့် company capital ဖြင့် trade လုပ်နိုင်</p>
+      <div class="amt">Challenge fee: $99-$499</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CAREERS ═══ -->
+<section id="careers">
+  <div class="lbl">10 — Career Paths</div>
+  <h2 class="stitle">Forex <span class="g">Career</span> ရွေးချယ်မှုများ —<br>Trader ဖြစ်ရုံသည် တစ်ခုတည်းမဟုတ်</h2>
+
+  <div class="card-grid">
+    <div class="card">
+      <span class="card-ic">💹</span>
+      <strong class="my">Retail Forex Trader</strong>
+      <span class="en-tag">SELF-EMPLOYED</span>
+      <p class="my">ကိုယ်ပိုင် account ဖြင့် trade လုပ်၍ profit ရနိုင်သည်</p>
+      <span class="earn">Monthly: $500-$10,000+ (skill ပေါ်မူတည်)</span>
+    </div>
+    <div class="card">
+      <span class="card-ic">🏢</span>
+      <strong class="my">Prop Firm Trader</strong>
+      <span class="en-tag">PROP FIRM</span>
+      <p class="my">FTMO, The5ers ကဲ့သို့ prop firm တွင် challenge pass ဖြင့် company ၏ capital ဖြင့် trade လုပ်၍ profit share ရနိုင်</p>
+      <span class="earn">Profit split: 70-90%</span>
+    </div>
+    <div class="card">
+      <span class="card-ic">📊</span>
+      <strong class="my">Fund Manager / Account Manager</strong>
+      <span class="en-tag">PROFESSIONAL</span>
+      <p class="my">Investor များ၏ account ကို manage လုပ်ပေးပြီး profit share ရနိုင်သည်</p>
+      <span class="earn">Yearly: $30,000-$200,000+</span>
+    </div>
+    <div class="card">
+      <span class="card-ic">🏦</span>
+      <strong class="my">Bank / Institution Trader</strong>
+      <span class="en-tag">EMPLOYED</span>
+      <p class="my">Commercial bank, investment bank တွင် professional trader အဖြစ် အလုပ်လုပ်သည်</p>
+      <span class="earn">Salary: $60,000-$300,000+/year</span>
+    </div>
+    <div class="card">
+      <span class="card-ic">📚</span>
+      <strong class="my">Forex Educator / Coach</strong>
+      <span class="en-tag">CONTENT / COACHING</span>
+      <p class="my">YouTube channel, Telegram group, Online course ဖြင့် သင်ကြားပေးခြင်း</p>
+      <span class="earn">Course / Mentorship income</span>
+    </div>
+    <div class="card">
+      <span class="card-ic">🤖</span>
+      <strong class="my">Algo / EA Developer</strong>
+      <span class="en-tag">TECHNICAL</span>
+      <p class="my">Expert Advisor (automated trading bot) ကို develop ဖြင့် MQL4/5 programming skill ဖြင့် sell လုပ်နိုင်သည်</p>
+      <span class="earn">EA sales + trading income</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOOLS ═══ -->
+<section id="tools">
+  <div class="lbl">11 — Essential Tools</div>
+  <h2 class="stitle">Trader ၏ <span class="g">Tools</span> —<br>မဖြစ်မနေ သုံးရမည်</h2>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;">
+    <div class="card" style="background:var(--bg3);">
+      <span class="card-ic">📊</span>
+      <strong>TradingView.com</strong>
+      <span class="en-tag">CHART ANALYSIS</span>
+      <p class="my">ကမ္ဘာ့အကောင်းဆုံး web-based charting platform ။ Free version ဖြင့် professional analysis လုပ်နိုင်</p>
+      <span class="earn">Free / $15/month Pro</span>
+    </div>
+    <div class="card" style="background:var(--bg3);">
+      <span class="card-ic">📅</span>
+      <strong>Investing.com</strong>
+      <span class="en-tag">ECONOMIC CALENDAR</span>
+      <p class="my">News event များ၊ Economic data release schedule ကို track လုပ်ပါ</p>
+      <span class="earn">Free</span>
+    </div>
+    <div class="card" style="background:var(--bg3);">
+      <span class="card-ic">💻</span>
+      <strong>MetaTrader 4 / 5</strong>
+      <span class="en-tag">TRADING PLATFORM</span>
+      <p class="my">Standard trading platform ။ Broker မှ free ရနိုင်သည်</p>
+      <span class="earn">Free</span>
+    </div>
+    <div class="card" style="background:var(--bg3);">
+      <span class="card-ic">🧮</span>
+      <strong>Myfxbook.com</strong>
+      <span class="en-tag">PERFORMANCE TRACKING</span>
+      <p class="my">Trading account statistics ကို track ၊ Win rate, Drawdown, Profit factor analyze လုပ်နိုင်</p>
+      <span class="earn">Free</span>
+    </div>
+    <div class="card" style="background:var(--bg3);">
+      <span class="card-ic">📰</span>
+      <strong>ForexFactory.com</strong>
+      <span class="en-tag">NEWS & CALENDAR</span>
+      <p class="my">Forex news, Economic calendar, Community forum ။ High impact news ကို color code ဖြင့် ကြည့်နိုင်</p>
+      <span class="earn">Free</span>
+    </div>
+    <div class="card" style="background:var(--bg3);">
+      <span class="card-ic">📓</span>
+      <strong>Notion / Excel</strong>
+      <span class="en-tag">TRADING JOURNAL</span>
+      <p class="my">Trade တိုင်း record ဆွဲထားရန်အတွက် ။ Notion template အသင့်ရရှိနိုင်</p>
+      <span class="earn">Free</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WEEKLY SCHEDULE ═══ -->
+<section id="schedule">
+  <div class="lbl">12 — Weekly Schedule</div>
+  <h2 class="stitle">တစ်ပတ်တာ <span class="g">Schedule</span> —<br>Beginner Trader</h2>
+
+  <div class="week-g" style="margin-bottom:16px;">
+    <div class="day"><div class="day-nm">တနင်္လာ</div><div class="day-ct"><span class="day-ic">📚</span><div class="day-lb">News + Chart Review</div></div></div>
+    <div class="day"><div class="day-nm">အင်္ဂါ</div><div class="day-ct"><span class="day-ic">📊</span><div class="day-lb">Analysis + Setup ရှာ</div></div></div>
+    <div class="day"><div class="day-nm">ဗုဒ္ဓဟူး</div><div class="day-ct"><span class="day-ic">💹</span><div class="day-lb">Trade + Journal ရေး</div></div></div>
+    <div class="day"><div class="day-nm">ကြာသပတေး</div><div class="day-ct"><span class="day-ic">📊</span><div class="day-lb">Analysis + Trade</div></div></div>
+    <div class="day"><div class="day-nm">သောကြာ</div><div class="day-ct"><span class="day-ic">💹</span><div class="day-lb">Trade + Week Review</div></div></div>
+    <div class="day"><div class="day-nm">စနေ</div><div class="day-ct"><span class="day-ic">📖</span><div class="day-lb">Backtest + Study</div></div></div>
+    <div class="day"><div class="day-nm">တနင်္ဂနွေ</div><div class="day-ct"><span class="day-ic">🔋</span><div class="day-lb" style="text-transform:uppercase;letter-spacing:1px;color:var(--grey2)">REST</div></div></div>
+  </div>
+
+  <div class="terminal">
+    <h3>// Weekend Task များ</h3>
+    <ul>
+      <li class="my">ပြီးသောပတ်အတွက် <span class="hlg">Trading Journal</span> ကို review လုပ်ပြီး မှားသော trade များကို analyze လုပ်ပါ</li>
+      <li class="my">လာမည့်ပတ်တွင် ထွက်မည့် <span class="hlg">High Impact News</span> များကို Economic Calendar မှ ကြိုတင်သိမ်းဆည်းပါ</li>
+      <li class="my">ကောင်းသော trade setup ပေါ်နိုင်သော <span class="hlg">Key Level</span> များကို H4/D1 chart ပေါ်တွင် mark လုပ်ထားပါ</li>
+      <li class="my">Forex <span class="hlg">Book / Course</span> တစ်ပိုင်း ဆက်လက်လေ့လာပါ</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ DO & DON'T ═══ -->
+<section id="dodont">
+  <div class="lbl">13 — Rules of Trading</div>
+  <h2 class="stitle">မဖြစ်မနေ <span class="g">လိုက်နာ</span>ရမည် —<br>ဘယ်တော့မှ မလုပ်ရ</h2>
+
+  <div class="dd-wrap">
+    <div class="dd-col">
+      <div class="dd-hd g">✓ Always Do — အမြဲတမ်း လုပ်ပါ</div>
+      <ul class="do-l">
+        <li class="my">Trade တိုင်း Stop Loss ထားပါ — ထားမည်ဟု ကတိပြုပါ</li>
+        <li class="my">Demo account တွင် ၃ လ consistent profit ရမှ real ဝင်ပါ</li>
+        <li class="my">1% Rule ကို တင်းကျပ်စွာ လိုက်နာပါ</li>
+        <li class="my">Risk:Reward 1:2 အနည်းဆုံး ထားပါ</li>
+        <li class="my">Trading Journal တိုင်းတာမှတ်ထားပါ</li>
+        <li class="my">Regulated broker ကိုသာ သုံးပါ</li>
+        <li class="my">Trend direction ကို confirm လုပ်ပြီးမှ trade ဝင်ပါ</li>
+        <li class="my">Multiple timeframe confirm ဖြစ်မှ entry ဝင်ပါ</li>
+        <li class="my">ဆုံးရှုံးနိုင်သော ငွေသာ invest လုပ်ပါ</li>
+        <li class="my">Continuous learning — Market တိုင်း changing ဖြစ်နေသည်</li>
+        <li class="my">High impact news ကို economic calendar မှ ကြိုတင်စစ်ပါ</li>
+        <li class="my">Trading session (London/NY) ကို နားလည်ပြီး မှန်သောချိန်တွင် trade ဝင်ပါ</li>
+        <li class="my">Monthly ၂-၅% realistic target ဖြင့် trade ဆင်းပါ</li>
+      </ul>
+    </div>
+    <div class="dd-col">
+      <div class="dd-hd r">✗ Never Do — ဘယ်တော့မှ မလုပ်ပါနှင့်</div>
+      <ul class="dont-l">
+        <li class="my">Stop Loss မထားဘဲ trade မဝင်ပါနှင့်</li>
+        <li class="my">Martingale strategy မသုံးပါနှင့် — account blow ဖြစ်သည်</li>
+        <li class="my">FOMO (Fear of Missing Out) ကြောင့် late entry မဝင်ပါနှင့်</li>
+        <li class="my">ဆုံးရှုံးပြီးနောက် revenge trade မလုပ်ပါနှင့်</li>
+        <li class="my">High impact news ထွက်ချိန် trade မဖွင့်ပါနှင့်</li>
+        <li class="my">Loan ငွေ သို့မဟုတ် savings ငွေ trade မလုပ်ပါနှင့်</li>
+        <li class="my">Unregulated broker မသုံးပါနှင့်</li>
+        <li class="my">Signal service / Copy trade ကိုသာ မမှီခိုပါနှင့် — skill ကိုယ်တိုင်တည်ဆောက်ပါ</li>
+        <li class="my">တစ်ညတည်း rich ဖြစ်ဖို့ high leverage မသုံးပါနှင့်</li>
+        <li class="my">ဆုံးရှုံးမှုကို accept မလုပ်နိုင်သော ပုဂ္ဂိုလ်က trade မလုပ်ပါနှင့်</li>
+        <li class="my">Stop loss ကို loss direction ဆီ ဘယ်တော့မှ ရွှေ့မပါနှင့်</li>
+        <li class="my">Random trade — plan မရှိဘဲ gut feeling ဖြင့် trade မဝင်ပါနှင့်</li>
+        <li class="my">Scam "signal provider" များကို ငွေပေးမပါနှင့်</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TIMELINE ═══ -->
+<section id="timeline">
+  <div class="lbl">14 — Realistic Journey</div>
+  <h2 class="stitle">မျှော်မှန်းချက် <span class="g">Timeline</span> —<br>မျှမတသော ခရီး</h2>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">လ ၁-၂ · Foundation</div>
+      <strong class="my">Forex ၏ ဘာသာစကားကို သင်ယူသည်</strong>
+      <p class="my">Pip, Spread, Leverage, Candlestick pattern, Support & Resistance ကို နားလည်လာသည်။ Demo account ကို ဖွင့်ပြီး MT4/MT5 platform ကို ကောင်းစွာသုံးနိုင်လာသည်။ BabyPips.com သင်ကြားမှု ၃ပိုင်း ပြီးသွားသည်။ ပထမဆုံး trade ကို demo တွင် ဝင်သည် — ပထမဆုံး virtual loss ကို ခံသည်။</p>
+      <div class="tl-chips"><span class="chip">Demo account open</span><span class="chip">Basic terms learned</span><span class="chip">First demo trade</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">လ ၂-၄ · Learning</div>
+      <strong class="my">Pattern နှင့် Strategy ကို develop လုပ်သည်</strong>
+      <p class="my">Trend analysis, Multi-timeframe analysis, RSI, MACD, Fibonacci ကို demo တွင် အသုံးပြုနိုင်လာသည်။ Trading journal ကို စတင်ထိန်းသိမ်းသည်။ Loss trade ကြောင့် frustrated ဖြစ်သည် — ဒါသည် ပုံမှန်ဖြစ်ပြီး learning process ၏ တစ်စိတ်တစ်ပိုင်းဖြစ်သည်ဟု သဘောပေါက်လာသည်။</p>
+      <div class="tl-chips"><span class="chip">Strategy identified</span><span class="chip">Journal started</span><span class="chip">50+ demo trades</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">လ ၄-၇ · Demo Mastery</div>
+      <strong class="my">Demo Account တွင် Consistently Profitable ဖြစ်လာသည်</strong>
+      <p class="my">ဆက်တိုက် ၃ လ demo profit ရသည်။ Win rate ၄၅-55% ဖြင့် Risk:Reward 1:2 ထိန်းသိမ်းနိုင်သည်။ Emotional control ပိုကောင်းလာသည်။ Real account ဖွင့်ရမည့် အချိန်ကို ဆုံးဖြတ်ပြီ — သို့သော် $100-$200 နှင့်သာစမည်ဟု ဆုံးဖြတ်သည်။</p>
+      <div class="tl-chips"><span class="chip">3 months consistent profit</span><span class="chip">Strategy backtested</span><span class="chip">Ready for real</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">လ ၇-၁၀ · Real Account Start</div>
+      <strong class="my">Real Money Trade — Emotion ကြောင့် Demo ထက်ပိုခက်သည်</strong>
+      <p class="my">$100-$200 ဖြင့် real account ဖွင့်သည်။ Demo တွင်ကဲ့သို့ plan ကို follow မလုပ်နိုင်တော့ကြောင်း သဘောပေါက်လာသည် — emotion ကြောင့်ဖြစ်သည်။ Loss trader ဖြစ်ပြီး consistency ထိန်းနိုင်ရန် စတင်တည်ဆောက်သည်</p>
+      <div class="tl-chips"><span class="chip">Real account $100-200</span><span class="chip">Psychology challenge</span><span class="chip">Micro lot trading</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">လ ၁၀-၁၄ · Breakthrough</div>
+      <strong class="my">ပထမဆုံး Consistent Profit Month — Game Changer ဖြစ်သည်</strong>
+      <p class="my">Real account တွင် ပထမဆုံး profitable month ရသည်။ Trading discipline တည်ဆောက်ပြီးသည်ကို သဘောပေါက်လာသည်။ Prop firm challenge တစ်ခုကို register ဖြင့် $10,000 prop capital ဖြင့် trade ဝင်ပြီ ဖြစ်နိုင်သည်</p>
+      <div class="tl-chips"><span class="chip">First profitable month</span><span class="chip">Prop firm attempt</span><span class="chip">System confirmed</span></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-when">နှစ် ၁-၂ · Professional Path</div>
+      <strong class="my">Forex Trading ကို Professional Career အဖြစ် တည်ဆောက်သည်</strong>
+      <p class="my">Prop firm account ဖြင့် $50,000-$200,000 capital manage လုပ်ပြီး profit ၏ ၇၀-၉၀% ရသည်။ သို့မဟုတ် ကိုယ်ပိုင် account ကို compound ဖြင့် grow လုပ်ပြီး monthly $500-$3,000+ ရနိုင်သည်။ Trading သည် Hobby မဟုတ်တော့ဘဲ Business တစ်ခုဖြစ်လာပြီ</p>
+      <div class="tl-chips"><span class="chip">Prop firm funded</span><span class="chip">$500-$3K+/month</span><span class="chip">Consistent trader</span><span class="chip">Business mindset</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="f-inner">
+    <div class="f-rule"></div>
+    <p class="my">
+      "Forex Trading တွင် <em>quick profit ရမည်ဟု မမျှော်လင့်ပါနှင့်</em> — ၎င်းသည် skill ဆောင်ရွက်ရသော profession တစ်ခုဖြစ်သည်။ Consistent ဖြစ်ပြီး disciplined ဖြစ်သောသူများသာ <em>long-term success</em> ရနိုင်သည်။ ယနေ့ demo account ဖွင့်ပါ — ဒါမှ ဒီ journey ၏ အဓိကသော ပထမဆုံးခြေလှမ်းဖြစ်သည်။"
+    </p>
+    <div class="f-warn">
+      <strong>⚠ Risk Disclaimer:</strong> <span class="my">Forex Trading သည် high-risk investment ဖြစ်သည်။ Retail investor accounts ၏ ၇၀-80% သည် money ဆုံးရှုံးသည်။ Trade မလုပ်မီ risk ကို ကောင်းစွာ နားလည်ပြီး financial advisor ၏ advice ကို ယူပါ။ ဆုံးရှုံးနိုင်သောငွေကိုသာ invest လုပ်ပါ။</span>
+    </div>
+    <div class="f-bottom">FOREX TRADING GUIDE · 2026 · BURMESE EDITION · FOR EDUCATIONAL PURPOSES ONLY</div>
+  </div>
+</footer>
+
+<script>
+function tog(el){
+  const body=el.nextElementSibling,phase=el.parentElement,arr=el.querySelector('.ph-arr'),isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);phase.classList.toggle('open',!isOpen);arr.textContent=isOpen?'▼':'▲';
+}
+function go(id){
+  const el=document.querySelector(id);
+  if(el){const top=el.getBoundingClientRect().top+window.pageYOffset-56;window.scrollTo({top,behavior:'smooth'});}
+  document.querySelectorAll('.sn').forEach(b=>b.classList.remove('active'));if(event&&event.target)event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
